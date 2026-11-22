@@ -238,9 +238,9 @@ Status: planned. This section is the current execution order for the timeline; o
 
 **Deliver:** screenshots, pinned upstream revision, updated timeline documentation, checks and limitations, data/media backup boundary, deployment revision and rollback plan. Track local verification, release preparation, and production verification separately. This documentation task does not deploy or publish messages.
 
-**Stop point:** the interactive loop works locally. Next prepare a reviewed release and, after release, select actual work for the Fame ledger. Homepage preview, wider historical import, broader moderation, and extra analytics follow only as separate priorities.
+**Stop point:** the interactive loop works locally. Next prepare a reviewed release. Homepage preview, wider historical import, broader moderation, and extra analytics follow only as separate priorities.
 
-Coordination: `../wiredove/docs/BEHAVIOR_MATRIX.md` owns shared behavior; `../anproto-fame/WORK_ORDER.md` owns research records. These are local workspace links, not deployment dependencies.
+See `../wiredove/docs/BEHAVIOR_MATRIX.md` for shared behavior.
 
 ### Wiredove publication handoff — 2026-10-01
 
@@ -258,7 +258,6 @@ ev4/4vRXmzuPXlIUFbvGaFkiIkKfErW9nLnvKTPls5A=
 
 - Site repo: `/Users/evbogue/Code/evbogue.com`. Read this file, `Agents/DESIGNER.md`, `Agents/CODER.md`, `timeline/README.md`, `timeline/config.json`, `timeline/client.js`, `timeline/server.js`, `timeline/index.html`, `serve.js`, and `sites/evbogue.com/assets/signal.css`. Read `Agents/DEVOPS.md` before any authorized deployment.
 - Wiredove repo: `/Users/evbogue/Code/wiredove`. Read its `AGENTS.md`, `docs/SECOND_NODE_RECOVERY.md`, `client/README.md`, `client/index.js`, `client/ui.js`, `client/render.js`, `client/protocol.js`, `client/relay.js`, `client/andfs.js`, and `style.css`.
-- Research context: `/Users/evbogue/Code/anproto-fame/README.md`.
 - At research time the site had uncommitted changes in `serve.js`, `timeline/client.js`, and `timeline/server.js`. Wiredove had uncommitted changes in `composer.js`, `media.js`, `profile.js`, `profile_header.js`, `render.js`, `serve.js`, and `style.css`, plus untracked `andfs_media.js`, `client/`, and `vendor/`. Recheck status and diffs; preserve and reconcile this work. Do not reset it, blindly stage it, or assume it is all part of this task.
 - The existing site changes already dynamically import Wiredove and render `wiredove-message`. They are a partial integration, not a completed replacement.
 

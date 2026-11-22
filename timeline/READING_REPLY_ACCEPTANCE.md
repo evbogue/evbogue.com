@@ -33,6 +33,5 @@ acceptance. No full keyboard traversal, screen-reader, physical Safari, complete
 historical corpus, or full feature-parity claim is made.
 
 No reproducible obstacle was found in the tested core reading/reply loop.
-Next: begin one real Fame observation using existing published work and explicit
-review dates. Historical large-image limits and wider accessibility remain
-separate known work; see the shared application order and site AGENTS.md.
+Historical large-image limits and wider accessibility remain open. See the
+shared application order and site AGENTS.md.
