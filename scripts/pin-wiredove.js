@@ -12,16 +12,20 @@ async function git(...args) {
 }
 const resolved = decoder.decode(await git('rev-parse', revision + '^{commit}')).trim();
 if (resolved !== revision) throw new Error('Revision is not an exact commit');
-const paths = decoder.decode(await git('ls-tree', '-r', '--name-only', revision, '--', 'client', 'vendor', 'dist/app-v1', 'style.css', 'anproto_blob.js', 'LICENSE'))
+const tree = decoder.decode(await git('ls-tree', '-d', '--name-only', revision, '--', 'shared', 'legacy-wiredove')).trim().split('\n');
+const prefix = tree.includes('shared') ? 'shared/' : tree.includes('legacy-wiredove') ? 'legacy-wiredove/' : '';
+const roots = ['client', 'vendor', 'dist/app-v1', 'style.css', 'anproto_blob.js', 'LICENSE'];
+const paths = decoder.decode(await git('ls-tree', '-r', '--name-only', revision, '--', ...roots.map(path => prefix + path)))
   .trim().split('\n').filter(path => !/[._]test\.js$/.test(path) &&
-    !path.includes('/tests/') && !path.includes('demo') && !path.endsWith('.html'));
+    !path.includes('/tests/') && !path.includes('demo') && !path.endsWith('.html'))
+  .map(path => path.slice(prefix.length));
 if (!paths.includes('client/ui.js') || !paths.includes('style.css')) throw new Error('Missing Wiredove entry points');
 const root = new URL('../timeline/vendor/wiredove/', import.meta.url);
 await Deno.mkdir(root, { recursive: true });
 const destination = new URL(revision + '/', root);
 const files = {};
 for (const path of paths) {
-  const bytes = await git('show', revision + ':' + path);
+  const bytes = await git('show', revision + ':' + prefix + path);
   files[path] = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)))
     .map(byte => byte.toString(16).padStart(2, '0')).join('');
   const target = new URL(path, destination);
