@@ -20,29 +20,12 @@ import { loadSites, REPO_ROOT, siteFromRequest } from "./lib/sites.js";
 
 import { createTimeline } from "./timeline/server.js";
 import timelineConfig from "./timeline/config.json" with { type: "json" };
-// An explicit development override takes precedence over the reviewed asset pin.
-let wiredoveClient = "https://wiredove.net/client/ui.js";
-try {
-  const pinned = JSON.parse(await Deno.readTextFile(`${REPO_ROOT}/timeline/wiredove-client.json`));
-  if (!/^[a-f0-9]{40}$/.test(pinned.revision) ||
-    pinned.entry !== `/timeline/vendor/wiredove/${pinned.revision}/client/ui.js`) {
-    throw new Error("Invalid Wiredove asset pin");
-  }
-  wiredoveClient = pinned.entry;
-} catch (error) {
-  if (!(error instanceof Deno.errors.NotFound)) throw error;
-}
-const wiredoveApplication = wiredoveClient.replace(/client\/ui\.js$/, 'dist/app-v1/app-embed.js');
 let timeline;
 const getTimeline = () =>
   timeline ??= createTimeline({
     directory: Deno.env.get("TIMELINE_DATA") || `${REPO_ROOT}/timeline-data`,
     config: {
       ...timelineConfig,
-      wiredoveApplication,
-      publicOrigins: ["https://evbogue.com", "https://www.evbogue.com"],
-      wiredoveClient: Deno.env.get("WIREDOVE_CLIENT") ||
-        wiredoveClient,
       ...(Deno.env.get("TIMELINE_RELAY") !== undefined
         ? { relay: Deno.env.get("TIMELINE_RELAY") }
         : {}),
@@ -212,7 +195,7 @@ function sitePage(
           <a href="/posts" class="nav-priority">Writing</a>
           ${
     site.id === "evbogue.com"
-      ? '<a href="/timeline/">Timeline</a><a href="/projects">Projects</a>'
+      ? '<a href="https://evbogue.com/app">ANProto</a><a href="/projects">Projects</a>'
       : ""
   }
           <a href="/about">About</a>
@@ -230,7 +213,7 @@ function sitePage(
           <a href="/posts">Writing</a>
           ${
     site.id === "evbogue.com"
-      ? '<a href="/timeline/">Timeline</a><a href="/projects">Projects</a>'
+      ? '<a href="https://evbogue.com/app">ANProto</a><a href="/projects">Projects</a>'
       : ""
   }
           <a href="/about">About</a>
@@ -345,7 +328,7 @@ function signalCard(post) {
   `;
 }
 
-function signalHomeHtml(posts, timelinePreview = '') {
+function signalHomeHtml(posts) {
   const latest = posts.slice(0, 5);
 
   return `
@@ -363,7 +346,6 @@ function signalHomeHtml(posts, timelinePreview = '') {
       : '<p class="empty-state">No posts are published yet.</p>'
   }
       </section>
-      ${timelinePreview}
     </main>
   `;
 }
@@ -487,40 +469,21 @@ app.get("/ddc", async (c) => {
   }
 });
 
-async function cachedTimelinePosts() {
-  try { return (await getTimeline()).readPosts(); }
-  catch { return []; }
+for (const path of ["/timeline", "/timeline/", "/timeline/index.html"]) {
+  app.get(path, (c) => {
+    if (siteFromRequest(c, SITE_REGISTRY).id !== "evbogue.com") return c.notFound();
+    const target = new URL("https://evbogue.com/app");
+    const post = c.req.query("post");
+    if (/^[A-Za-z0-9+/]{43}=$/.test(post ?? "")) {
+      target.hash = encodeURIComponent(post);
+    }
+    return c.redirect(target.href, 308);
+  });
 }
-function timelineExcerpt(post) {
-  const text = (post.parsed.body || '').replace(/!\[[^\]]*\]\([^)]+\)/g, 'Image attachment');
-  return text.slice(0, 180) || (post.parsed.type ? post.parsed.type + ' attachment' : 'Timeline post');
-}
-function timelineLinks(posts) {
-  return '<ol>' + posts.map(post => `<li><a href="/timeline/?post=${encodeURIComponent(post.id)}">${escapeHtml(timelineExcerpt(post))}</a></li>`).join('') + '</ol>';
-}
-async function timelinePage(c) {
-  const site = siteFromRequest(c, SITE_REGISTRY);
-  if (site.id !== "evbogue.com") return c.notFound();
-  const template = await Deno.readTextFile(`${ROOT}/timeline/index.html`);
-  let body = template.split("<body>")[1].split("</body>")[0];
-  const posts = (await getTimeline()).readPosts();
-  const selected = posts.find(post => post.id === c.req.query('post'));
-  const readable = selected ? [selected, ...posts.filter(post => post.parsed.reply === selected.id)]
-    : posts.filter(post => post.author === timelineConfig.owner && !post.parsed.reply && !post.parsed.edit && !['profile', 'edit'].includes(post.parsed.type)).slice(0, 20);
-  body = body.replace('<div id="wiredove-timeline"', `<div id="timeline-fallback"><p>${c.req.query('post') && !selected ? 'This post is not available in the local cache.' : readable.length ? 'Cached timeline posts:' : 'No verified posts are cached yet. History may be unavailable or incomplete.'}</p>${timelineLinks(readable)}</div><div id="wiredove-timeline"`);
-  return c.html(sitePage(site, {
-    title: "Timeline",
-    description: selected ? timelineExcerpt(selected) : "Notes, images, audio, and video from Ev Bogue.",
-    body,
-  }));
-}
-app.get("/timeline/", timelinePage);
-app.get("/timeline/index.html", timelinePage);
-app.get("/timeline", (c) => c.redirect("/timeline/"));
-app.all("/timeline/*", async (c) => {
-  if (siteFromRequest(c, SITE_REGISTRY).id !== "evbogue.com") {
-    return c.notFound();
-  }
+
+// Historical signed posts can reference these original media paths.
+app.on(["GET", "HEAD"], ["/timeline/media/*", "/timeline/blobs/*", "/timeline/api/image", "/timeline/api/export", "/timeline/api/application"], async (c) => {
+  if (siteFromRequest(c, SITE_REGISTRY).id !== "evbogue.com") return c.notFound();
   return (await getTimeline()).fetch(c.req.raw);
 });
 
@@ -540,12 +503,7 @@ app.get("/", async (c) => {
       ${searchResults.map((post) => signalCard(post)).join("")}
     </main>
   `
-    : signalHomeHtml(allPosts, site.id === 'evbogue.com' ? `
-      <section class="listing home-timeline" aria-labelledby="timeline-preview-heading">
-        <div class="home-section-heading"><h2 id="timeline-preview-heading">On the timeline</h2><a href="/timeline/">View timeline <span aria-hidden="true">→</span></a></div>
-        <div id="timeline-preview">${timelineLinks((await cachedTimelinePosts()).filter(post => post.author === timelineConfig.owner && !post.parsed.reply && !post.parsed.edit && !['profile', 'edit'].includes(post.parsed.type)).slice(0, 3))}</div>
-        <script type="module" src="/timeline/preview.js?v=20261101reveal"></script>
-      </section>` : '');
+    : signalHomeHtml(allPosts);
   return c.html(sitePage(site, {
     title: site.title,
     description: site.tagline || site.description,

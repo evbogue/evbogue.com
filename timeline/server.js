@@ -463,73 +463,12 @@ export async function createTimeline(
       { status: range.status, headers },
     );
   }
-  const assets = new Set([
-    "client.js",
-    "host.js",
-    "preview.js",
-    "protocol.js",
-    "vendor/yaml.js",
-    "vendor/anproto/an.js",
-    "vendor/anproto/lib/base64.js",
-    "vendor/anproto/lib/nacl-fast-es.js",
-    "vendor/andfs/andfs.js",
-    "vendor/andfs/stores.js",
-  ]);
   return {
     readPosts: () => [...messages.values()].sort((a, b) => b.timestamp - a.timestamp),
     async fetch(request) {
       const url = new URL(request.url),
         path = url.pathname.replace(/^\/timeline\/?/, "");
       try {
-        if (
-          request.method === "GET" && (path === "" || path === "index.html")
-        ) {
-          return new Response(
-            await Deno.readFile(new URL("./index.html", import.meta.url)),
-            { headers: { "Content-Type": "text/html; charset=utf-8" } },
-          );
-        }
-        if (request.method === "GET" && assets.has(path)) {
-          return new Response(
-            await Deno.readFile(new URL("./" + path, import.meta.url)),
-            {
-              headers: {
-                "Access-Control-Allow-Origin": "*",
-                "Content-Type": path.endsWith(".css")
-                  ? "text/css; charset=utf-8"
-                  : path.endsWith(".ttf")
-                  ? "font/ttf"
-                  : "text/javascript; charset=utf-8",
-              },
-            },
-          );
-        }
-        if (request.method === "GET" && /^vendor\/wiredove\/[a-f0-9]{40}\//.test(path)) {
-          const pin = JSON.parse(await Deno.readTextFile(new URL('./wiredove-client.json', import.meta.url)));
-          const prefix = 'vendor/wiredove/' + pin.revision + '/';
-          const asset = path.startsWith(prefix) ? path.slice(prefix.length) : '';
-          if (!Object.hasOwn(pin.files, asset)) return json({ error: 'Not found' }, 404);
-          const bytes = await Deno.readFile(new URL('./' + path, import.meta.url));
-          const digest = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)))
-            .map(byte => byte.toString(16).padStart(2, '0')).join('');
-          if (digest !== pin.files[asset]) throw new Error('Pinned Wiredove asset integrity failure');
-          return new Response(bytes, { headers: {
-            'Content-Type': asset.endsWith('.css') ? 'text/css; charset=utf-8'
-              : asset.endsWith('.png') ? 'image/png' : asset.endsWith('.ttf') ? 'font/ttf' : asset.endsWith('.js') ? 'text/javascript; charset=utf-8' : 'text/plain; charset=utf-8',
-            'X-Content-Type-Options': 'nosniff',
-            'Access-Control-Allow-Origin': '*',
-          } });
-        }
-        if (request.method === "GET" && path === "api/config") {
-          return json({
-            owner: config.owner,
-            maxMediaBytes: config.maxMediaBytes,
-            relay: config.relay,
-            wiredoveClient: config.wiredoveClient,
-            wiredoveApplication: config.wiredoveApplication,
-            legacyMediaURL: config.legacyMediaURL,
-          });
-        }
         if (request.method === "GET" && path === "api/image") {
           const id = url.searchParams.get('hash');
           if (!imageRequests.has(id)) {

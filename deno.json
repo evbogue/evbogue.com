@@ -3,16 +3,9 @@
     "start": "deno serve --allow-net --allow-read --allow-write --allow-env --port 8082 serve.js",
     "weekly-report": "deno run --allow-read --allow-write --allow-env --allow-net scripts/weekly_report.js",
     "screenshots": "deno run -A scripts/screenshot_projects.js",
-    "timeline:test": "deno test --allow-read --allow-write timeline/tests/timeline.test.js timeline/tests/host.test.js",
-    "timeline:browser": "deno run -A timeline/tests/application.browser.js",
-    "timeline:roundtrip": "deno run -A timeline/tests/application.browser.js"
+    "timeline:test": "deno test --allow-read --allow-write timeline/tests/timeline.test.js"
   },
   "imports": {
-    "playwright": "npm:playwright@1.62.1",
-    "https://esm.sh/gh/evbogue/anproto@ddc040c/an.js": "./timeline/vendor/anproto/an.js",
-    "https://esm.sh/gh/evbogue/apds@e091911502c46feaff8f18ec9865c23f42a7dc40/lib/yaml.js": "./timeline/vendor/yaml.js",
-    "https://esm.sh/gh/evbogue/apds@e091911502c46feaff8f18ec9865c23f42a7dc40/apds.js": "https://esm.sh/gh/evbogue/apds@e091911502c46feaff8f18ec9865c23f42a7dc40/es2022/__apds.mjs",
-    "https://cdn.jsdelivr.net/npm/idb@8/+esm": "npm:idb@8.0.3",
-    "https://cdn.jsdelivr.net/npm/idb@8.0.3/+esm": "npm:idb@8.0.3"
+    "playwright": "npm:playwright@1.62.1"
   }
 }

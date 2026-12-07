@@ -4,9 +4,11 @@ Source for [evbogue.com](https://evbogue.com).
 
 Deno + Hono. Published evbogue.com posts are markdown files in `sites/evbogue.com/posts/`; unpublished drafts live in `sites/evbogue.com/drafts/`. `serve.js` renders published posts at request time. No build step.
 
-## Interactive timeline
+## ANProto and historical timeline
 
-At `/timeline/`, evbogue.com has a ANProto timeline using the blog’s navigation and stylesheet: owner posts, signed visitor replies, and AndFS audio/video attachments. The existing homepage and writing archive remain in place. See [timeline/README.md](timeline/README.md) for setup, the Wiredove compatibility contract, local-only preview, verification, and current limits.
+The live ANProto App runs at [evbogue.com/app](https://evbogue.com/app).
+This Deno service provides the writing archive and historical timeline media.
+See [timeline data](timeline/README.md) for the remaining read-only endpoints.
 
 ## Run locally
 

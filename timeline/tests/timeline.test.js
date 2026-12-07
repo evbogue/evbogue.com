@@ -101,8 +101,7 @@ Deno.test('owner-only roots, visitor replies, duplicate posts, durable storage a
       }),
     )
     assert.equal(crossOrigin.status, 403)
-    const html = await (await f.call('')).text()
-    assert.equal(html.includes('class="timeline"'), true)
+    assert.equal((await f.call('')).status, 404)
   } finally {
     await f.close()
   }

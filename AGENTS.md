@@ -6,6 +6,11 @@ Instructions for the next agent working on this project.
 
 A minimal multi-site publishing repo for Ev Bogue (ev@evbogue.com). evbogue.com is Ev's personal site; bogbook.com is being planned as a Gawker/NYMag-style media blog. No CMS, no build step, just markdown files and a tiny Deno server.
 
+Production ANProto App handles the main publishing UI at evbogue.com.
+The Deno service still handles writing archives and historical media. The
+interactive timeline and its embed snapshots are retired. Dated timeline
+launch notes below describe historical releases.
+
 ## Stack
 
 - **Runtime:** Deno 2.x (`brew install deno`)
