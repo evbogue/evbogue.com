@@ -4,6 +4,16 @@ Source for [evbogue.com](https://evbogue.com).
 
 Deno + Hono. Published evbogue.com posts are markdown files in `sites/evbogue.com/posts/`; unpublished drafts live in `sites/evbogue.com/drafts/`. `serve.js` renders published posts at request time. No build step.
 
+## Source on ANProto Git
+
+Clone the signed source history with Git.
+
+```sh
+git clone https://anproto.com/git/RB3B8k8VumcuYpfBW-dRRjMvvKxgdUxSqTnc6Ke7EMI.git evbogue.com
+```
+
+[Browse the repository on anproto.com](https://anproto.com/#git/RB3B8k8VumcuYpfBW-dRRjMvvKxgdUxSqTnc6Ke7EMI).
+
 ## ANProto and historical timeline
 
 The live ANProto App runs at [evbogue.com/app](https://evbogue.com/app).
