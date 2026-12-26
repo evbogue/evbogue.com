@@ -149,7 +149,7 @@ Specialized role files now live in `Agents/`. Use them when the task is narrower
 | Role | File | Use for |
 |---|---|---|
 | Writer | `Agents/WRITER.md` | Turning rough notes into publishable drafts (evbogue.com) |
-| Gawker Writer | `Agents/GAWKER-WRITER.md` | News and media reporting for bogbook.com — see `BOGBOOK-WORKORDER.md` |
+| Gawker Writer | `Agents/GAWKER-WRITER.md` | News and media reporting for bogbook.com |
 | Editor | `Agents/EDITOR.md` | Sharpening posts into Ev's punchier 2010/Gawker-informed voice |
 | Restorationist | `Agents/RESTORATIONIST.md` | Restoring recovered archive essays in batches: remove dead web machinery, clean imports, preserve provenance, promote to `sites/evbogue.com/posts/` |
 | Designer | `Agents/DESIGNER.md` | Site readability, layout, and visual restraint |
@@ -221,6 +221,10 @@ The script sends the reconfirmation email first; only on a successful send does 
 ## Work order
 
 This is the single work order for the repo. All outstanding tasks live here. Do not maintain separate work orders in other files.
+
+### Bogbook launch decision
+
+Stories are present in `sites/bogbook.com/posts/` and the site configuration still enables `noindex`. Before enabling indexing or announcing a launch, verify the intended stories, both HTTPS hostnames, RSS and subscription flow.
 
 ### Current priority — sustainable internet fame, 2026-10-29
 

@@ -70,4 +70,4 @@ git config --local user.email "ev@evbogue.com"
 
 ## Project summary
 
-Minimal multi-site Deno/Hono publishing repo. evbogue.com lives under `sites/evbogue.com/`, with markdown drafts in `sites/evbogue.com/drafts/` and published posts in `sites/evbogue.com/posts/`. Bogbook planning lives in `BOGBOOK-WORKORDER.md`; future bogbook.com content will live under `sites/bogbook.com/`. No build step. Editorial voice for evbogue.com: direct, punchy, brutally honest — Gawker-era filtered through Ev's 2010 minimalism blog. See `AGENTS.md` for full stack, routes, and work order.
+Minimal multi-site Deno/Hono publishing repo. evbogue.com lives under `sites/evbogue.com/`, with markdown drafts in `sites/evbogue.com/drafts/` and published posts in `sites/evbogue.com/posts/`. Bogbook launch checks live in `AGENTS.md`; bogbook.com content lives under `sites/bogbook.com/`. No build step. Editorial voice for evbogue.com: direct, punchy, brutally honest — Gawker-era filtered through Ev's 2010 minimalism blog. See `AGENTS.md` for full stack, routes, and work order.
