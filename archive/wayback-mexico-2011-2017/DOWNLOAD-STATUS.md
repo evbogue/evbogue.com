@@ -52,7 +52,7 @@ Notes for the resume:
   `manifest.json` whose `status` starts with `fail:` still needs its snapshot;
   re-running the script picks them up because the file isn't on disk yet.
 
-## Next steps after the download completes (per EARLY-ARCHIVE-WORKORDER.md flow)
+## Next steps after the download completes
 
 1. Retry the failed versions until failures are zero (or genuinely 404 in Wayback).
 2. Triage: these are Mexico-era public blog posts, not the private teenage era —
