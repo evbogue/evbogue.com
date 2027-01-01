@@ -12,6 +12,13 @@ Clone the signed source history with Git.
 git clone https://anproto.com/git/RB3B8k8VumcuYpfBW-dRRjMvvKxgdUxSqTnc6Ke7EMI.git evbogue.com
 ```
 
+With a local APDS relay and the `git-remote-anproto` helper from [APDS](https://anproto.com/#git/ED1ltVKDC7TuRI-AW32V24gOIWuQ8_gVEa_KHHe3Jsg),
+clone, pull and push directly between ANProto peers:
+
+```sh
+git clone anproto://RB3B8k8VumcuYpfBW-dRRjMvvKxgdUxSqTnc6Ke7EMI evbogue.com
+```
+
 [Browse the repository on anproto.com](https://anproto.com/#git/RB3B8k8VumcuYpfBW-dRRjMvvKxgdUxSqTnc6Ke7EMI).
 
 ## ANProto and historical timeline
