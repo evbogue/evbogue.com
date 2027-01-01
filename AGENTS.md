@@ -1,5 +1,7 @@
 # AGENTS.md — evbogue.com
 
+This website is no longer in use; evbogue.com runs ANProto App. The repository is kept for its posts and history, and the instructions below describe the old site. Do not port, deploy or extend it unless Ev asks.
+
 Instructions for the next agent working on this project.
 
 ## What this is

@@ -1,5 +1,10 @@
 # evbogue.com
 
+> **This website is no longer in use.** [evbogue.com](https://evbogue.com) now runs
+> [ANProto App](https://anproto.com/#git/KVK0yrjwSZEeGtWjBKXw-nqnbv0jP95DzDr2u24l9Uo).
+> This repository is kept for its posts and history. The instructions below
+> describe the old site.
+
 Source for [evbogue.com](https://evbogue.com).
 
 Deno + Hono. Published evbogue.com posts are markdown files in `sites/evbogue.com/posts/`; unpublished drafts live in `sites/evbogue.com/drafts/`. `serve.js` renders published posts at request time. No build step.
